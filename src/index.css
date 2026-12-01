@@ -1,0 +1,66 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html,
+  body {
+    font-family: var(--font-sans);
+    background-color: #b7b9bc;
+    color: #f8fafc;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+@keyframes alarm-blink {
+  0%,
+  100% {
+    background-color: #dc2626;
+    color: #ffffff;
+    box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.75);
+    transform: scale(1);
+  }
+  50% {
+    background-color: #7f1d1d;
+    color: #fecaca;
+    box-shadow: 0 0 12px 3px rgba(239, 68, 68, 0.9);
+    transform: scale(1.03);
+  }
+}
+
+.animate-alarm-blink {
+  animation: alarm-blink 0.8s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-alarm-blink {
+    animation: none;
+    background-color: #dc2626;
+    color: #ffffff;
+    box-shadow: 0 0 0 2px #fca5a5;
+  }
+}
+
+/* Subtle custom scrollbars for columns and horizontal board */
+.board-scroll::-webkit-scrollbar {
+  height: 10px;
+  width: 8px;
+}
+
+.board-scroll::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.08);
+  border-radius: 9999px;
+}
+
+.board-scroll::-webkit-scrollbar-thumb {
+  background: rgba(15, 23, 42, 0.28);
+  border-radius: 9999px;
+}
+
+.board-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(15, 23, 42, 0.45);
+}

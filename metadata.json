@@ -1,0 +1,8 @@
+{
+  "name": "Painel de Metas e Aquecedoras",
+  "description": "Painel interativo para gerenciamento de modelos, metas diárias, esteira de aquecimento e temporizadores de alarme.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
